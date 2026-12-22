@@ -18,7 +18,9 @@ ARG ORBIT_VERSION
 ARG ORBIT_COMMIT
 LABEL org.opencontainers.image.source="https://github.com/marcusquinn/cloudron-orbit-app"
 
-RUN apt-get update \
+# Remove base image's unused Redis apt source (key 1DAFBC586C45B649 rotated upstream).
+RUN rm -f /etc/apt/sources.list.d/*redis* \
+    && apt-get update \
     && apt-get install -y --no-install-recommends nginx openssl supervisor \
     && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled/default
 
