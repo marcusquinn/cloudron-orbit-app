@@ -13,7 +13,7 @@ ARG ORBIT_COMMIT=17ed06ae5dcba8056c6fcec1ce4a40b1c978bed3
 
 FROM ghcr.io/coollabsio/orbit:0.4.1@sha256:5193908ece7f08ea08e40a0c04a81a323dcd5d382b819459c43840bf7ab58dff AS orbit
 
-FROM cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
+FROM cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
 ARG ORBIT_VERSION
 ARG ORBIT_COMMIT
 LABEL org.opencontainers.image.source="https://github.com/marcusquinn/cloudron-orbit-app"
