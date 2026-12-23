@@ -49,10 +49,7 @@ jobs:
       # legacy_badge_dir: .github/badges   # only for READMEs using legacy badge paths
       # top_n: 8
       # skip_if_fresh_hours: 24
-      # GH#45: main requires PRs and this repo has no SYNC_PAT / Actions PR-creation
-      # setting, so publication cannot succeed; do not fail the run on that alone.
-      # Remove once "Allow GitHub Actions to create pull requests" or SYNC_PAT is set.
-      fail_on_push_error: false
+      # fail_on_push_error: false
       # extra_excludes: |
       #   fixtures/
       #   test-data/
