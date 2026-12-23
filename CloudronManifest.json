@@ -5,7 +5,7 @@
   "description": "file://DESCRIPTION.md",
   "tagline": "Self-hosted tasks, docs and team chat in one workspace",
   "version": "0.1.4",
-  "upstreamVersion": "0.4.1",
+  "upstreamVersion": "0.6.0",
   "healthCheckPath": "/health/ready",
   "httpPort": 8000,
   "manifestVersion": 2,
@@ -23,7 +23,7 @@
   "documentationUrl": "https://github.com/marcusquinn/cloudron-orbit-app/blob/main/README.md",
   "upstreamLicense": {
     "name": "Apache-2.0",
-    "url": "https://github.com/coollabsio/orbit/blob/17ed06ae5dcba8056c6fcec1ce4a40b1c978bed3/LICENSE"
+    "url": "https://github.com/coollabsio/orbit/blob/0b1a26ec9ecc886559c16ead2668a55da0c6dfa9/LICENSE"
   },
   "minBoxVersion": "10.0.0",
   "memoryLimit": 1073741824,

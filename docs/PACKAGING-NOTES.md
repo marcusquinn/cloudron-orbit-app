@@ -2,16 +2,17 @@
 
 ## Pinned runtime
 
-Orbit 0.4.1: commit `17ed06a`, Apache-2.0. The image copies the `orbit` binary
-from upstream's release image `ghcr.io/coollabsio/orbit:0.4.1`, pinned by its
-multi-arch index digest `sha256:5193908e…b58dff` (full value in the Dockerfile).
-The amd64 image in that index carries the label
-`org.opencontainers.image.revision=17ed06ae…`, the commit the `v0.4.1` tag
+Orbit 0.6.0: commit `0b1a26e`, Apache-2.0. The image copies the `orbit` binary
+from upstream's release image `ghcr.io/coollabsio/orbit:0.6.0`, pinned by its
+multi-arch index digest `sha256:901024f5…b129f9` (full value in the Dockerfile).
+Both the amd64 and arm64 images in that index carry the label
+`org.opencontainers.image.revision=0b1a26ec…`, the commit the `v0.6.0` tag
 points at.
 Orbit 0.2.1 (commit `fe9dce7b155169cd02461d939dd0d6d8f9e50283`) was the pin
-for the Cloudron verification below. The binary is a static (musl) Rust executable
-with the web app embedded, so it runs on the Ubuntu-based `cloudron/base:6.0.1`
-image, also pinned by digest. No upstream source is patched.
+for the Cloudron verification below. From 0.6.0 upstream rewrote the server in
+Go; the binary remains a single static executable with the web app embedded, so
+it runs on the Ubuntu-based `cloudron/base:6.0.2` image, also pinned by digest.
+No upstream source is patched.
 
 Packaging started on 0.2.0. Upstream published 0.2.1 on 2026-11-06 at 22:08 UTC
 (23 commits later), so the pin moved before the first release. For the package
@@ -227,6 +228,27 @@ itself is checked by the catalog workflow's no-push PR build.
   migrations is, so `/app/data/backups/pre-migration` gained no new snapshot.
   Cloudron's own backup before the update covers this.
 - Memory at idle: about 34 MiB per container.
+
+### 0.4.1 to 0.6.0 upgrade (package 0.1.4)
+
+On 2026-12-23 the package files were run unchanged on an arm64 Ubuntu 24.04
+image with the `cloudron` user and `gosu` added, once with the pinned Orbit
+0.4.1 binary and once with the pinned Orbit 0.6.0 Go binary. The amd64 build on
+`cloudron/base:6.0.2` (including removing the base image's unused Redis apt
+source whose upstream signing key rotated) is checked by the catalog workflow's
+no-push PR build.
+
+- Fresh install on 0.6.0 with `CLOUDRON_OIDC_*` variables: `start.sh` created
+  the app key, `orbit config check` reported `configuration is valid`,
+  `/health/ready` answered 200 with all checks ready, `/api/v1/auth/options`
+  reported `"providers":["oidc"]`, `"oidc_name":"Test Cloudron"` and
+  `"version":"0.6.0"`, and `orbit-setup-link` rotated a setup link.
+- Upgrade from 0.4.1 to 0.6.0 on the same `/app/data` directory: the app key
+  SHA-256 was unchanged, `orbit-offline migrate status` reported
+  `database schema is current`, `PRAGMA integrity_check` returned `ok`,
+  `/health/ready` answered 200 with all checks ready, `/api/v1/auth/options`
+  without OIDC reported `"providers":[]` and `"version":"0.6.0"`, and both
+  `nginx` and `orbit` ran cleanly under `supervisord` through SIGTERM shutdown.
 
 ## Cloudron verification
 

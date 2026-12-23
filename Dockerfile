@@ -1,17 +1,17 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2026 Marcus Quinn
 #
-# Orbit for Cloudron. Orbit is one Rust binary with the web app embedded. The
-# binary comes from the upstream release image, pinned by its multi-arch index
-# digest, so the package runs exactly what upstream released (statically linked
-# against musl, so it runs on the Ubuntu-based Cloudron image). nginx in the
-# container sits between Cloudron's proxy and Orbit: see nginx.conf.template.
+# Orbit for Cloudron. Orbit is one static Go binary with the web app embedded.
+# The binary comes from the upstream release image, pinned by its multi-arch
+# index digest, so the package runs exactly what upstream released on the
+# Ubuntu-based Cloudron image. nginx in the container sits between Cloudron's
+# proxy and Orbit: see nginx.conf.template.
 # No BuildKit-only syntax, so Cloudron's on-server build works.
 
-ARG ORBIT_VERSION=0.4.1
-ARG ORBIT_COMMIT=17ed06ae5dcba8056c6fcec1ce4a40b1c978bed3
+ARG ORBIT_VERSION=0.6.0
+ARG ORBIT_COMMIT=0b1a26ec9ecc886559c16ead2668a55da0c6dfa9
 
-FROM ghcr.io/coollabsio/orbit:0.4.1@sha256:5193908ece7f08ea08e40a0c04a81a323dcd5d382b819459c43840bf7ab58dff AS orbit
+FROM ghcr.io/coollabsio/orbit:0.6.0@sha256:901024f527f9027afde8889c0cc3a3b30521556be81303b6f08d33ba75b129f9 AS orbit
 
 FROM cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
 ARG ORBIT_VERSION
